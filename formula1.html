@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Racing | Formula 1 Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --f1-red: #e10600;
+            --dark-bg: #15151e;
+            --card-bg: #1f1f27;
+            --text-light: #ffffff;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            border-bottom: 1px solid #2d2d39;
+            background-color: rgba(21, 21, 30, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--f1-red);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--f1-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(21,21,30,1)), url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&q=80&w=1920') center/cover;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .tagline {
+            color: var(--f1-red);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--f1-red);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b80500;
+        }
+
+        /* Main Layout Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 4px solid var(--f1-red);
+            padding-left: 0.75rem;
+        }
+
+        /* News Cards */
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .news-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            transition: transform 0.3s;
+        }
+
+        @media (max-width: 640px) {
+            .news-card {
+                flex-direction: column;
+            }
+        }
+
+        .news-img {
+            width: 40%;
+            object-fit: cover;
+            background: #333;
+        }
+
+        @media (max-width: 640px) {
+            .news-img {
+                width: 100%;
+                height: 200px;
+            }
+        }
+
+        .news-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .news-category {
+            color: var(--f1-red);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Standings Table */
+        .standings-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .standings-table th, .standings-table td {
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .standings-table th {
+            background-color: #272732;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .standings-table tr {
+            border-bottom: 1px solid #2d2d39;
+        }
+
+        .standings-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .pos {
+            font-weight: 800;
+            width: 40px;
+        }
+
+        .driver-name {
+            font-weight: 600;
+        }
+
+        .team-name {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .pts {
+            font-weight: 700;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav>
+        <div class="logo">
+            <i data-lucide="gauge"></i>APEX<span>F1</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Latest</a></li>
+            <li><a href="#">Schedule</a></li>
+            <li><a href="#">Standings</a></li>
+            <li><a href="#">Teams</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tagline">Live Motorsports Hub</div>
+            <h1>The Pinnacle of Automotive Engineering</h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Track real-time telemetry, structural breakdowns, driver analysis, and updates straight from the paddock.</p>
+            <a href="#" class="btn">Explore Standings <i data-lucide="chevron-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Content Grid -->
+    <main class="container">
+        
+        <!-- Left Side: News Feed -->
+        <section>
+            <h2 class="section-title">Paddock Briefing</h2>
+            <div class="news-grid">
+                
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1560855866-51548ebd1b1a?auto=format&fit=crop&q=80&w=400" alt="Aerodynamics" class="news-img">
+                    <div class="news-content">
+                        <div class="news-category">Technical Analysis</div>
+                        <h3>Decoding the Floor Upgrades Ahead of Spa</h3>
+                        <p>An in-depth review of how engineering teams are optimizing venturi tunnels to counteract high-speed porpoising.</p>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=400" alt="Tires" class="news-img">
+                    <div class="news-content">
+                        <div class="news-category">Strategy</div>
+                        <h3>The Degradation Dilemma</h3>
+                        <p>How track surface temperatures are forcing aggressive compound shifts for the upcoming Sunday race window.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Right Side: Live Standings Sidebar -->
+        <aside>
+            <h2 class="section-title">Driver Standings</h2>
+            <table class="standings-table">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Driver</th>
+                        <th style="text-align: right;">Pts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="pos">1</td>
+                        <td>
+                            <div class="driver-name">M. Verstappen</div>
+                            <div class="team-name">Red Bull Racing</div>
+                        </td>
+                        <td class="pts">219</td>
+                    </tr>
+                    <tr>
+                        <td class="pos">2</td>
+                        <td>
+                            <div class="driver-name">L. Norris</div>
+                            <div class="team-name">McLaren</div>
+                        </td>
+                        <td class="pts">158</td>
+                    </tr>
+                    <tr>
+                        <td class="pos">3</td>
+                        <td>
+                            <div class="driver-name">C. Leclerc</div>
+                            <div class="team-name">Ferrari</div>
+                        </td>
+                        <td class="pts">147</td>
+                    </tr>
+                    <tr>
+                        <td class="pos">4</td>
+                        <td>
+                            <div class="driver-name">O. Piastri</div>
+                            <div class="team-name">McLaren</div>
+                        </td>
+                        <td class="pts">124</td>
+                    </tr>
+                </tbody>
+            </table>
+        </aside>
+
+    </main>
+
+    <!-- Icons Initialization script -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
